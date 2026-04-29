@@ -1,0 +1,3378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmLink - Venture-Scale Agritech Startup</title>
+    <style>
+        /* ============================================
+           FARMLINK STARTUP STRATEGY APP
+           A complete investor-grade presentation app
+           ============================================ */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2E7D32;
+            --primary-dark: #1B5E20;
+            --secondary: #FF8F00;
+            --accent: #FFC107;
+            --dark: #1a1a2e;
+            --light: #f5f5f5;
+            --white: #ffffff;
+            --text: #333;
+            --text-light: #666;
+            --gradient: linear-gradient(135deg, #2E7D32, #66BB6A);
+            --gradient-dark: linear-gradient(135deg, #1B5E20, #2E7D32);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links button {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .nav-links button:hover, .nav-links button.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            min-height: 100vh;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: float 20s linear infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero h1 span {
+            color: var(--accent);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        
+        .stat-label {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+        
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: var(--dark);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,193,7,0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* ============================================
+           SECTION STYLING
+           ============================================ */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-number {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* ============================================
+           CARDS & GRIDS
+           ============================================ */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        /* ============================================
+           PROBLEM SECTION
+           ============================================ */
+        .problem-highlight {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .problem-highlight h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .why-chain {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .why-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .why-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .why-arrow {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .problem-types {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .problem-type {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .problem-type h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .problem-type.visible { border-left: 4px solid #4CAF50; }
+        .problem-type.hidden { border-left: 4px solid #FF9800; }
+        .problem-type.systemic { border-left: 4px solid #f44336; }
+        
+        /* ============================================
+           DESIGN THINKING
+           ============================================ */
+        .design-phases {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .design-phase {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .design-phase::after {
+            content: '→';
+            position: absolute;
+            right: -1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+        
+        .design-phase:last-child::after {
+            display: none;
+        }
+        
+        .design-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .design-phase h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .design-phase p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .journey-map {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .journey-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .journey-step {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .journey-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+        
+        .journey-icon::after {
+            content: '→';
+            position: absolute;
+            right: -2rem;
+            color: var(--primary);
+        }
+        
+        .journey-step:last-child .journey-icon::after {
+            display: none;
+        }
+        
+        .journey-step h5 {
+            color: var(--dark);
+            margin-bottom: 0.3rem;
+        }
+        
+        .journey-step p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        /* ============================================
+           AGILE SEGMENTATION
+           ============================================ */
+        .segment-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .segment-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .segment-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .segment-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .segment-tag.primary { background: #E8F5E9; color: var(--primary); }
+        .segment-tag.secondary { background: #FFF3E0; color: var(--secondary); }
+        .segment-tag.future { background: #E3F2FD; color: #2196F3; }
+        
+        .agile-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+        
+        .agile-item {
+            background: var(--light);
+            padding: 0.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .agile-label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+        
+        .agile-value {
+            margin-top: 0.3rem;
+        }
+        
+        /* ============================================
+           SCAMPER INNOVATION
+           ============================================ */
+        .scamper-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        
+        .scamper-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .scamper-letter {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            opacity: 0.3;
+            float: right;
+        }
+        
+        .scamper-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .scamper-card ul {
+            padding-left: 1.2rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        /* ============================================
+           PRODUCT ARCHITECTURE
+           ============================================ */
+        .architecture-diagram {
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .architecture-layer {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .arch-box {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 150px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .arch-box.highlight {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .arch-box h5 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .arch-box p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .arch-connector {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        /* ============================================
+           BUSINESS MODEL CANVAS
+           ============================================ */
+        .bmc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        
+        .bmc-block {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+        
+        .bmc-block h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .bmc-block ul {
+            font-size: 0.85rem;
+            padding-left: 1.2rem;
+        }
+        
+        .bmc-block li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .bmc-center {
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+        
+        .bmc-center h4 {
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.3);
+        }
+        
+        /* ============================================
+           MARKET OPPORTUNITY
+           ============================================ */
+        .market-circles {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+        
+        .market-circle {
+            text-align: center;
+            position: relative;
+        }
+        
+        .market-ring {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        
+        .market-ring.tam {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+        }
+        
+        .market-ring.sam {
+            background: linear-gradient(135deg, #0f3460, #16537e);
+            color: white;
+            transform: scale(0.75);
+        }
+        
+        .market-ring.som {
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            color: white;
+            transform: scale(0.5);
+        }
+        
+        .market-size {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        
+        .market-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .market-label-tag {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        /* ============================================
+           COMPETITOR ANALYSIS
+           ============================================ */
+        .competitor-table {
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .competitor-table th, .competitor-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .competitor-table th {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .competitor-table tr:hover {
+            background: #f8f8f8;
+        }
+        
+        .strength { color: #4CAF50; }
+        .weakness { color: #f44336; }
+        .gap { color: #FF9800; }
+        .opportunity { color: #2196F3; }
+        
+        /* ============================================
+           BLUE OCEAN
+           ============================================ */
+        .blue-ocean-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .ocean-column {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+        }
+        
+        .ocean-column.red {
+            border: 3px solid #f44336;
+        }
+        
+        .ocean-column.blue {
+            border: 3px solid #2196F3;
+            background: linear-gradient(135deg, #E3F2FD, white);
+        }
+        
+        .ocean-column h4 {
+            text-align: center;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .red h4 { background: #ffebee; color: #f44336; }
+        .blue h4 { background: #E3F2FD; color: #2196F3; }
+        
+        .ocean-list {
+            list-style: none;
+        }
+        
+        .ocean-list li {
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .red .ocean-list li {
+            background: #ffebee;
+        }
+        
+        .blue .ocean-list li {
+            background: #E3F2FD;
+        }
+        
+        /* ============================================
+           MOATS
+           ============================================ */
+        .moat-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .moat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .moat-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .moat-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .moat-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .moat-difficulty {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #ffebee;
+            color: #f44336;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        /* ============================================
+           MVP STRATEGY
+           ============================================ */
+        .mvp-timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            margin: 3rem 0;
+        }
+        
+        .mvp-timeline::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .mvp-milestone {
+            text-align: center;
+            position: relative;
+            flex: 1;
+        }
+        
+        .mvp-dot {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .mvp-milestone h5 {
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+        
+        .mvp-milestone p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        .mvp-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        /* ============================================
+           GO-TO-MARKET
+           ============================================ */
+        .gtm-channels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .channel-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+        }
+        
+        .channel-section h4 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .channel-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+        }
+        
+        .channel-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .channel-info h5 {
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .channel-info p {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+        
+        /* ============================================
+           REVENUE MODEL
+           ============================================ */
+        .revenue-streams {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        
+        .revenue-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .revenue-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .revenue-card h5 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .revenue-card .rate {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+        
+        .revenue-card .desc {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+        
+        .revenue-timeline {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .revenue-phase {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+        
+        .revenue-phase h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* ============================================
+           FUNDING STRATEGY
+           ============================================ */
+        .funding-stages {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .funding-stage {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+        
+        .funding-stage::after {
+            content: '→';
+            position: absolute;
+            right: -1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .funding-stage:last-child::after {
+            display: none;
+        }
+        
+        .funding-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .funding-stage h5 {
+            margin: 0.5rem 0;
+        }
+        
+        .funding-stage p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        .funding-target {
+            background: var(--gradient);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        /* ============================================
+           RISK ANALYSIS
+           ============================================ */
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .risk-category {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+        }
+        
+        .risk-category h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .risk-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            margin-bottom: 0.8rem;
+        }
+        
+        .risk-level {
+            padding: 0.2rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .risk-level.high { background: #ffebee; color: #f44336; }
+        .risk-level.medium { background: #FFF3E0; color: #FF9800; }
+        .risk-level.low { background: #E8F5E9; color: #4CAF50; }
+        
+        .risk-info h5 {
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .risk-info p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        /* ============================================
+           SOCIAL IMPACT
+           ============================================ */
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .impact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .impact-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .impact-target {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .impact-card h5 {
+            margin: 0.5rem 0;
+        }
+        
+        .impact-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+        
+        /* ============================================
+           BRANDING
+           ============================================ */
+        .brand-preview {
+            background: var(--gradient);
+            border-radius: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        
+        .brand-logo {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .brand-tagline {
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+        
+        .brand-elements {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .brand-element {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .brand-colors {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .color-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+        }
+        
+        .color-swatch.green { background: #2E7D32; }
+        .color-swatch.orange { background: #FF8F00; }
+        .color-swatch.gold { background: #FFC107; }
+        
+        /* ============================================
+           PRODUCT ROADMAP
+           ============================================ */
+        .roadmap {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .roadmap-phase {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .roadmap-header {
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .roadmap-header h4 {
+            margin-bottom: 0.3rem;
+        }
+        
+        .roadmap-body {
+            padding: 1.5rem;
+        }
+        
+        .roadmap-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-left: 3px solid var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .roadmap-check {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        /* ============================================
+           UNIT ECONOMICS
+           ============================================ */
+        .economics-table {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .economics-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .economics-row:last-child {
+            border-bottom: none;
+        }
+        
+        .economics-cell {
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .economics-cell.header {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        .economics-cell.highlight {
+            background: #E8F5E9;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* ============================================
+           INVESTOR METRICS DASHBOARD
+           ============================================ */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+        
+        .dashboard-card h5 {
+            color: var(--text-light);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dashboard-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .dashboard-trend {
+            font-size: 0.85rem;
+            color: #4CAF50;
+        }
+        
+        .dashboard-trend.negative {
+            color: #f44336;
+        }
+        
+        /* ============================================
+           PERSONAS
+           ============================================ */
+        .persona-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .persona-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .persona-header {
+            background: var(--gradient);
+            color: white;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .persona-avatar {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+        
+        .persona-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .persona-role {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+        
+        .persona-body {
+            padding: 2rem;
+        }
+        
+        .persona-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .persona-section h5 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .persona-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .persona-tag {
+            background: var(--light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* ============================================
+           APP PROTOTYPE
+           ============================================ */
+        .prototype-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+        }
+        
+        .prototype-flow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .prototype-step {
+            text-align: center;
+        }
+        
+        .phone-mockup {
+            background: var(--dark);
+            border-radius: 30px;
+            padding: 1rem;
+            max-width: 250px;
+            margin: 0 auto 1rem;
+        }
+        
+        .phone-screen {
+            background: white;
+            border-radius: 20px;
+            padding: 1rem;
+            min-height: 400px;
+        }
+        
+        .phone-header {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .phone-content {
+            font-size: 0.85rem;
+        }
+        
+        .phone-button {
+            background: var(--gradient);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+        
+        /* ============================================
+           FLYWHEEL
+           ============================================ */
+        .flywheel {
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+        }
+        
+        .flywheel-cycle {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+        
+        .flywheel-node {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .flywheel-node.highlight {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .flywheel-arrow {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .flywheel-center {
+            background: var(--gradient);
+            padding: 2rem;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        
+        /* ============================================
+           PITCH TEMPLATES
+           ============================================ */
+        .pitch-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .pitch-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+        }
+        
+        .pitch-card h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .pitch-content {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 15px;
+            font-style: italic;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+        .cta-section {
+            background: var(--gradient);
+            padding: 5rem 2rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .cta-btn.white {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .cta-btn.outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .footer p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .design-phases {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .bmc-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .moat-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .revenue-streams {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                gap: 1.5rem;
+            }
+            
+            .section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .design-phases {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .design-phase::after {
+                display: none;
+            }
+            
+            .problem-types {
+                grid-template-columns: 1fr;
+            }
+            
+            .blue-ocean-grid,
+            .gtm-channels,
+            .revenue-timeline,
+            .risk-matrix,
+            .roadmap,
+            .pitch-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .agile-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .scamper-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .funding-stages {
+                flex-direction: column;
+            }
+            
+            .funding-stage::after {
+                display: none;
+            }
+            
+            .mvp-timeline {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .mvp-timeline::before {
+                display: none;
+            }
+            
+            .prototype-flow {
+                grid-template-columns: 1fr;
+            }
+            
+            .brand-elements {
+                grid-template-columns: 1fr;
+            }
+            
+            .economics-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-on-scroll {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        
+        /* Mobile menu overlay */
+        .mobile-nav {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 1rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+            z-index: 999;
+        }
+        
+        .mobile-nav.active {
+            display: block;
+        }
+        
+        .mobile-nav button {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            background: var(--light);
+            margin-bottom: 0.5rem;
+            border-radius: 10px;
+            text-align: left;
+            cursor: pointer;
+        }
+        
+        .mobile-nav button:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Tab content visibility */
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 998;
+        }
+        
+        .scroll-top.visible {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="logo">
+            <div class="logo-icon">🌾</div>
+            FarmLink
+        </div>
+        <div class="nav-links" id="navLinks">
+            <button onclick="scrollToSection('hero')" class="active">Home</button>
+            <button onclick="scrollToSection('problem')">Problem</button>
+            <button onclick="scrollToSection('solution')">Solution</button>
+            <button onclick="scrollToSection('market')">Market</button>
+            <button onclick="scrollToSection('business')">Business</button>
+            <button onclick="scrollToSection('traction')">Traction</button>
+            <button onclick="scrollToSection('team')">Team</button>
+        </div>
+        <button class="mobile-menu" onclick="toggleMobileMenu()">☰</button>
+    </nav>
+    
+    <div class="mobile-nav" id="mobileNav">
+        <button onclick="scrollToSection('hero'); toggleMobileMenu();">Home</button>
+        <button onclick="scrollToSection('problem'); toggleMobileMenu();">Problem</button>
+        <button onclick="scrollToSection('solution'); toggleMobileMenu();">Solution</button>
+        <button onclick="scrollToSection('market'); toggleMobileMenu();">Market</button>
+        <button onclick="scrollToSection('business'); toggleMobileMenu();">Business</button>
+        <button onclick="scrollToSection('traction'); toggleMobileMenu();">Traction</button>
+        <button onclick="scrollToSection('team'); toggleMobileMenu();">Team</button>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🚀 Building India's Agricultural Future</div>
+            <h1>FarmLink<br><span>Connecting Farmers to Fair Markets</span></h1>
+            <p>Empowering 120 million small farmers with direct market access, fair pricing, and financial inclusion through technology.</p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">₹150B+</div>
+                    <div class="stat-label">Market Opportunity</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">120M</div>
+                    <div class="stat-label">Target Farmers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">30-40%</div>
+                    <div class="stat-label">Income Improvement</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">10x</div>
+                    <div class="stat-label">Revenue Growth</div>
+                </div>
+            </div>
+            
+            <div class="hero-cta">
+                <button class="btn btn-primary" onclick="scrollToSection('problem')">Explore Problem →</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('solution')">View Solution</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Problem Section -->
+    <section class="section" id="problem">
+        <div class="section-header">
+            <span class="section-number">01</span>
+            <h2>Problem Discovery</h2>
+            <p class="section-subtitle">Small farmers lose 30-40% of their income to middlemen due to lack of market access, pricing transparency, and logistics support.</p>
+        </div>
+        
+        <div class="problem-highlight">
+            <h3>Core Problem Statement</h3>
+            <p>Small farmers in India face a systemic crisis: they produce 70% of the nation's food but capture only 30% of the value. Without direct market access, fair prices, or bargaining power, they remain trapped in poverty.</p>
+        </div>
+        
+        <div class="why-chain">
+            <div class="why-item">
+                <div class="why-number">1</div>
+                <div><strong>Why do farmers accept low prices?</strong><br>Because they have no other option - they must sell immediately or crop spoils.</div>
+            </div>
+            <div class="why-arrow">↓</div>
+            <div class="why-item">
+                <div class="why-number">2</div>
+                <div><strong>Why must they sell immediately?</strong><br>Because they have no storage and need cash to repay loans.</div>
+            </div>
+            <div class="why-arrow">↓</div>
+            <div class="why-item">
+                <div class="why-number">3</div>
+                <div><strong>Why can't they store produce?</strong><br>Because they lack cold storage, warehouses, and capital.</div>
+            </div>
+            <div class="why-arrow">↓</div>
+            <div class="why-item">
+                <div class="why-number">4</div>
+                <div><strong>Why don't they have storage?</strong><br>Because infrastructure is expensive and government support is inaccessible.</div>
+            </div>
+            <div class="why-arrow">↓</div>
+            <div class="why-item">
+                <div class="why-number">5</div>
+                <div><strong>ROOT CAUSE:</strong><br>Farmers lack bargaining power, capital, infrastructure, and market information simultaneously.</div>
+            </div>
+        </div>
+        
+        <div class="problem-types">
+            <div class="problem-type visible">
+                <h4>👁️ Visible Problems</h4>
+                <p>Low prices, delayed payments, wastage, middleman exploitation</p>
+            </div>
+            <div class="problem-type hidden">
+                <h4>🔍 Hidden Problems</h4>
+                <p>Information asymmetry, quality downgrades, weight manipulation</p>
+            </div>
+            <div class="problem-type systemic">
+                <h4>⚙️ Systemic Problems</h4>
+                <p>Fragmented land, outdated APMC laws, no credit access</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Solution Section -->
+    <section class="section" id="solution" style="background: linear-gradient(180deg, #f5f5f5 0%, #ffffff 100%);">
+        <div class="section-header">
+            <span class="section-number">02</span>
+            <h2>Our Solution</h2>
+            <p class="section-subtitle">A complete agritech ecosystem that connects farmers directly to buyers, provides logistics, and embeds financial services.</p>
+        </div>
+        
+        <div class="architecture-diagram">
+            <div class="architecture-layer">
+                <div class="arch-box highlight">
+                    <h5>👨‍🌾 Farmers</h5>
+                    <p>Crops, Demand</p>
+                </div>
+                <div class="arch-box highlight">
+                    <h5>🏪 Buyers</h5>
+                    <p>Orders, Payment</p>
+                </div>
+            </div>
+            <div class="arch-connector">↓</div>
+            <div class="architecture-layer">
+                <div class="arch-box">
+                    <h5>📱 Farmer App</h5>
+                    <p>Post crops, track payments</p>
+                </div>
+                <div class="arch-box">
+                    <h5>💰 Credit Layer</h5>
+                    <p>Loans, Insurance</p>
+                </div>
+                <div class="arch-box">
+                    <h5>🚚 Logistics</h5>
+                    <p>Farm gate pickup</p>
+                </div>
+                <div class="arch-box">
+                    <h5>📊 Analytics</h5>
+                    <p>Price prediction</p>
+                </div>
+                <div class="arch-box">
+                    <h5>🤝 Matching</h5>
+                    <p>Smart algorithms</p>
+                </div>
+            </div>
+            <div class="arch-connector">↓</div>
+            <div class="architecture-layer">
+                <div class="arch-box">
+                    <h5>🛒 Marketplace</h5>
+                    <p>Direct buyer access</p>
+                </div>
+                <div class="arch-box">
+                    <h5>💵 Price Discovery</h5>
+                    <p>Transparent bidding</p>
+                </div>
+                <div class="arch-box">
+                    <h5>🏢 Digital Cooperatives</h5>
+                    <p>FPO management</p>
+                </div>
+                <div class="arch-box">
+                    <h5>🛡️ Income Protection</h5>
+                    <p>Price guarantees</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid-4" style="margin-top: 2rem;">
+            <div class="card">
+                <h3>🌾 Direct Marketplace</h3>
+                <p>Farmers post crops, receive multiple buyer offers, and choose the best price - no middlemen.</p>
+            </div>
+            <div class="card">
+                <h3>💰 Fair Pricing</h3>
+                <p>Transparent auction system ensures farmers get market rates, not below-market offers.</p>
+            </div>
+            <div class="card">
+                <h3>🚚 Logistics Network</h3>
+                <p>Free farm-gate pickup with our logistics partners. Farmers save time and transport costs.</p>
+            </div>
+            <div class="card">
+                <h3>🏦 Financial Access</h3>
+                <p>Data-driven credit scoring enables farmers to access loans, insurance, and savings.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Design Thinking Section -->
+    <section class="section" id="design">
+        <div class="section-header">
+            <span class="section-number">03</span>
+            <h2>Design Thinking Approach</h2>
+            <p class="section-subtitle">Building with farmers, not for farmers. Deep empathy drives every feature.</p>
+        </div>
+        
+        <div class="design-phases">
+            <div class="design-phase">
+                <div class="design-icon">👁️</div>
+                <h4>Empathize</h4>
+                <p>Deep field research with farmers, FPOs, and buyers</p>
+            </div>
+            <div class="design-phase">
+                <div class="design-icon">📌</div>
+                <h4>Define</h4>
+                <p>Core problem: lack of market access & bargaining power</p>
+            </div>
+            <div class="design-phase">
+                <div class="design-icon">💡</div>
+                <h4>Ideate</h4>
+                <p>100+ solutions, filtered to 10 breakthrough ideas</p>
+            </div>
+            <div class="design-phase">
+                <div class="design-icon">🔧</div>
+                <h4>Prototype</h4>
+                <p>One-crop MVP in one region, validated with 500 farmers</p>
+            </div>
+            <div class="design-phase">
+                <div class="design-icon">✅</div>
+                <h4>Test</h4>
+                <p>Rapid iteration based on farmer feedback</p>
+            </div>
+        </div>
+        
+        <div class="journey-map">
+            <h3 style="margin-bottom: 1.5rem; text-align: center;">Farmer User Journey</h3>
+            <div class="journey-steps">
+                <div class="journey-step">
+                    <div class="journey-icon">👀</div>
+                    <h5>Awareness</h5>
+                    <p>Village champion tells farmer about FarmLink</p>
+                </div>
+                <div class="journey-step">
+                    <div class="journey-icon">🤔</div>
+                    <h5>Consideration</h5>
+                    <p>Farmer visits collection point, asks questions</p>
+                </div>
+                <div class="journey-step">
+                    <div class="journey-icon">📝</div>
+                    <h5>Onboarding</h5>
+                    <p>Field officer helps register, shows how to post</p>
+                </div>
+                <div class="journey-step">
+                    <div class="journey-icon">💰</div>
+                    <h5>First Sale</h5>
+                    <p>Post crop, receive offers, accept best price</p>
+                </div>
+                <div class="journey-step">
+                    <div class="journey-icon">🔄</div>
+                    <h5>Repeat</h5>
+                    <p>Regular sales, recommend to neighbors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Market Section -->
+    <section class="section" id="market" style="background: linear-gradient(180deg, #f5f5f5 0%, #ffffff 100%);">
+        <div class="section-header">
+            <span class="section-number">04</span>
+            <h2>Market Opportunity</h2>
+            <p class="section-subtitle">India's agritech market is $300B+ and growing at 30% annually.</p>
+        </div>
+        
+        <div class="market-circles">
+            <div class="market-circle">
+                <div class="market-ring tam">
+                    <div class="market-size">$150B</div>
+                    <div class="market-label">TAM</div>
+                    <div class="market-label-tag">Total Agricultural Produce</div>
+                </div>
+            </div>
+            <div class="market-circle">
+                <div class="market-ring sam">
+                    <div class="market-size">$25B</div>
+                    <div class="market-label">SAM</div>
+                    <div class="market-label-tag">Serviceable Market</div>
+                </div>
+            </div>
+            <div class="market-circle">
+                <div class="market-ring som">
+                    <div class="market-size">$2B</div>
+                    <div class="market-label">SOM</div>
+                    <div class="market-label-tag">5-Year Target</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="grid-3">
+            <div class="card">
+                <h3>📈 Market Growth</h3>
+                <ul>
+                    <li>300% growth in agritech investment (5 years)</li>
+                    <li>Rural smartphone penetration: +40% YoY</li>
+                    <li>Government PLI scheme for food processing</li>
+                    <li>25% growth in organized retail</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🎯 Target Segments</h3>
+                <ul>
+                    <li>120M small/marginal farmers</li>
+                    <li>10,000+ FPOs</li>
+                    <li>50,000+ wholesalers</li>
+                    <li>1,000+ retail chains</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>🌍 Global Expansion</h3>
+                <ul>
+                    <li>South Asia (Bangladesh, Sri Lanka)</li>
+                    <li>Southeast Asia (Vietnam, Indonesia)</li>
+                    <li>Africa (Kenya, Nigeria)</li>
+                    <li>Global SAM: $500B+</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Competitor Analysis -->
+    <section class="section" id="competitors">
+        <div class="section-header">
+            <span class="section-number">05</span>
+            <h2>Competitive Landscape</h2>
+            <p class="section-subtitle">We've analyzed all major players and found our unique positioning.</p>
+        </div>
+        
+        <table class="competitor-table">
+            <thead>
+                <tr>
+                    <th>Competitor</th>
+                    <th>Strengths</th>
+                    <th>Weaknesses</th>
+                    <th>Opportunities for Us</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>DeHaat</strong></td>
+                    <td class="strength">Strong FPO network, comprehensive input services</td>
+                    <td class="weakness">Complex interface, heavy subsidies needed</td>
+                    <td class="opportunity">Partner or acquire for FPO access</td>
+                </tr>
+                <tr>
+                    <td><strong>Ninjacart</strong></td>
+                    <td class="strength">Strong buyer network, tech-heavy</td>
+                    <td class="weakness">Farmer trust issues, commodity focus</td>
+                    <td class="opportunity">Farmer-first differentiation</td>
+                </tr>
+                <tr>
+                    <td><strong>BigHaat</strong></td>
+                    <td class="strength">Strong input marketplace</td>
+                    <td class="weakness">No output market, limited logistics</td>
+                    <td class="opportunity">Input partnership, referral source</td>
+                </tr>
+                <tr>
+                    <td><strong>WayCool</strong></td>
+                    <td class="strength">Full supply chain, cold chain</td>
+                    <td class="weakness">Capital-intensive, slow expansion</td>
+                    <td class="opportunity">Not direct farmer competitor</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="blue-ocean-grid" style="margin-top: 2rem;">
+            <div class="ocean-column red">
+                <h4>❌ Red Ocean (Competitors)</h4>
+                <ul class="ocean-list">
+                    <li>Buyer-first approach</li>
+                    <li>Logistics efficiency focus</li>
+                    <li>Technology-first mindset</li>
+                    <li>Urban market focus</li>
+                </ul>
+            </div>
+            <div class="ocean-column blue">
+                <h4>✅ Blue Ocean (FarmLink)</h4>
+                <ul class="ocean-list">
+                    <li>Farmer-first approach</li>
+                    <li>Community trust building</li>
+                    <li>Human-first design</li>
+                    <li>Rural market dominance</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Business Model Section -->
+    <section class="section" id="business" style="background: linear-gradient(180deg, #f5f5f5 0%, #ffffff 100%);">
+        <div class="section-header">
+            <span class="section-number">06</span>
+            <h2>Business Model</h2>
+            <p class="section-subtitle">Multiple revenue streams from transaction fees, logistics, fintech, and SaaS.</p>
+        </div>
+        
+        <div class="revenue-streams">
+            <div class="revenue-card">
+                <div class="revenue-icon">💳</div>
+                <h5>Transaction Commission</h5>
+                <div class="rate">3-5%</div>
+                <div class="desc">On every sale between farmer and buyer</div>
+            </div>
+            <div class="revenue-card">
+                <div class="revenue-icon">🚚</div>
+                <h5>Logistics Margin</h5>
+                <div class="rate">₹2-5/kg</div>
+                <div class="desc">Farm gate pickup and delivery</div>
+            </div>
+            <div class="revenue-card">
+                <div class="revenue-icon">💰</div>
+                <h5>Credit Interest</h5>
+                <div class="rate">12-18%</div>
+                <div class="desc">On farmer loans backed by transaction data</div>
+            </div>
+            <div class="revenue-card">
+                <div class="revenue-icon">📊</div>
+                <h5>SaaS Subscription</h5>
+                <div class="rate">₹500-2000/mo</div>
+                <div class="desc">For FPOs and enterprise buyers</div>
+            </div>
+        </div>
+        
+        <div class="revenue-timeline">
+            <div class="revenue-phase">
+                <h4>🎯 Short-Term (Years 1-3)</h4>
+                <ul>
+                    <li>• Transaction commissions: 60% of revenue</li>
+                    <li>• Logistics margins: 35% of revenue</li>
+                    <li>• SaaS subscriptions: 5% of revenue</li>
+                    <li>• Target: ₹100Cr GMV by Year 3</li>
+                </ul>
+            </div>
+            <div class="revenue-phase">
+                <h4>🚀 Long-Term (Years 4-10)</h4>
+                <ul>
+                    <li>• Embedded finance: 30% of revenue</li>
+                    <li>• Insurance products: 15% of revenue</li>
+                    <li>• Data intelligence: 10% of revenue</li>
+                    <li>• Target: $500M revenue by Year 10</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Unit Economics -->
+    <section class="section" id="economics">
+        <div class="section-header">
+            <span class="section-number">07</span>
+            <h2>Unit Economics</h2>
+            <p class="section-subtitle">Strong LTV:CAC ratio of 10:1+ proves sustainable unit economics.</p>
+        </div>
+        
+        <div class="economics-table">
+            <div class="economics-row">
+                <div class="economics-cell header">Metric</div>
+                <div class="economics-cell header">Year 1</div>
+                <div class="economics-cell header">Year 3</div>
+                <div class="economics-cell header">Year 5</div>
+            </div>
+            <div class="economics-row">
+                <div class="economics-cell highlight">Farmer CAC</div>
+                <div class="economics-cell">₹200</div>
+                <div class="economics-cell">₹150</div>
+                <div class="economics-cell">₹100</div>
+            </div>
+            <div class="economics-row">
+                <div class="economics-cell highlight">Farmer LTV</div>
+                <div class="economics-cell">₹2,000</div>
+                <div class="economics-cell">₹5,000</div>
+                <div class="economics-cell">₹15,000</div>
+            </div>
+            <div class="economics-row">
+                <div class="economics-cell highlight">LTV:CAC Ratio</div>
+                <div class="economics-cell">10:1</div>
+                <div class="economics-cell">33:1</div>
+                <div class="economics-cell">150:1</div>
+            </div>
+            <div class="economics-row">
+                <div class="economics-cell highlight">Payback Period</div>
+                <div class="economics-cell">3 months</div>
+                <div class="economics-cell">2 months</div>
+                <div class="economics-cell">1 month</div>
+            </div>
+            <div class="economics-row">
+                <div class="economics-cell highlight">GMV per Farmer</div>
+                <div class="economics-cell">₹5,000</div>
+                <div class="economics-cell">₹20,000</div>
+                <div class="economics-cell">₹60,000</div>
+            </div>
+            <div class="economics-row">
+                <div class="economics-cell highlight">Gross Margin</div>
+                <div class="economics-cell">25%</div>
+                <div class="economics-cell">35%</div>
+                <div class="economics-cell">45%</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Customer Personas -->
+    <section class="section" id="personas" style="background: linear-gradient(180deg, #f5f5f5 0%, #ffffff 100%);">
+        <div class="section-header">
+            <span class="section-number">08</span>
+            <h2>Customer Personas</h2>
+            <p class="section-subtitle">Understanding our diverse customer segments drives product design.</p>
+        </div>
+        
+        <div class="persona-cards">
+            <div class="persona-card">
+                <div class="persona-header">
+                    <div class="persona-avatar">👨‍🌾</div>
+                    <div>
+                        <div class="persona-name">Ramesh</div>
+                        <div class="persona-role">Progressive Small Farmer</div>
+                    </div>
+                </div>
+                <div class="persona-body">
+                    <div class="persona-section">
+                        <h5>👤 Demographics</h5>
+                        <p>Age 34, Maharashtra, 3 acres, ₹180K/year income, WhatsApp user</p>
+                    </div>
+                    <div class="persona-section">
+                        <h5>🎯 Goals</h5>
+                        <p>Earn 20% more, reduce middleman dependency, access credit</p>
+                    </div>
+                    <div class="persona-section">
+                        <h5>😰 Pain Points</h5>
+                        <div class="persona-tags">
+                            <span class="persona-tag">Price always by middleman</span>
+                            <span class="persona-tag">Payment delayed 2-3 weeks</span>
+                        </div>
+                    </div>
+                    <div class="persona-section">
+                        <h5>✨ Delights</h5>
+                        <div class="persona-tags">
+                            <span class="persona-tag">Same-day payment</span>
+                            <span class="persona-tag">Farm gate pickup</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="persona-card">
+                <div class="persona-header">
+                    <div class="persona-avatar">👩‍🌾</div>
+                    <div>
+                        <div class="persona-name">Sunita</div>
+                        <div class="persona-role">Women Farmer Leader</div>
+                    </div>
+                </div>
+                <div class="persona-body">
+                    <div class="persona-section">
+                        <h5>👤 Demographics</h5>
+                        <p>Age 42, Karnataka, 1 acre, ₹80K/year, basic phone user</p>
+                    </div>
+                    <div class="persona-section">
+                        <h5>🎯 Goals</h5>
+                        <p>Financial independence, control over crops, community connection</p>
+                    </div>
+                    <div class="persona-section">
+                        <h5>😰 Pain Points</h5>
+                        <div class="persona-tags">
+                            <span class="persona-tag">Husband controls decisions</span>
+                            <span class="persona-tag">Excluded from meetings</span>
+                        </div>
+                    </div>
+                    <div class="persona-section">
+                        <h5>✨ Delights</h5>
+                        <div class="persona-tags">
+                            <span class="persona-tag">Audio instructions</span>
+                            <span class="persona-tag">Women community</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="persona-card">
+                <div class="persona-header">
+                    <div class="persona-avatar">👨‍💼</div>
+                    <div>
+                        <div class="persona-name">Vijay</div>
+                        <div class="persona-role">FPO Leader</div>
+                    </div>
+                </div>
+                <div class="persona-body">
+                    <div class="persona-section">
+                        <h5>👤 Demographics</h5>
+                        <p>Age 38, Pune, 5 acres, Bachelor's degree, tech-savvy</p>
+                    </div>
+                    <div class="persona-section">
+                        <h5>🎯 Goals</h5>
+                        <p>Increase FPO membership, better member prices, professionalize</p>
+                    </div>
+                    <div class="persona-section">
+                        <h5>😰 Pain Points</h5>
+                        <div class="persona-tags">
+                            <span class="persona-tag">Manual member management</span>
+                            <span class="persona-tag">Limited credit access</span>
+                        </div>
+                    </div>
+                    <div class="persona-section">
+                        <h5>✨ Delights</h5>
+                        <div class="persona-tags">
+                            <span class="persona-tag">Management dashboard</span>
+                            <span class="persona-tag">Bulk buyer deals</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="persona-card">
+                <div class="persona-header">
+                    <div class="persona-avatar">🏪</div>
+                    <div>
+                        <div class="persona-name">Arun</div>
+                        <div class="persona-role">Wholesale Buyer</div>
+                    </div>
+                </div>
+                <div class="persona-body">
+                    <div class="persona-section">
+                        <h5>👤 Demographics</h5>
+                        <p>Age 45, Mumbai, ₹5Cr annual business, experienced trader</p>
+                    </div>
+                    <div class="persona-section">
+                        <h5>🎯 Goals</h5>
+                        <p>Consistent supply, lower costs, quality traceability</p>
+                    </div>
+                    <div class="persona-section">
+                        <h5>😰 Pain Points</h5>
+                        <div class="persona-tags">
+                            <span class="persona-tag">Price fluctuations</span>
+                            <span class="persona-tag">Quality inconsistency</span>
+                        </div>
+                    </div>
+                    <div class="persona-section">
+                        <h5>✨ Delights</h5>
+                        <div class="persona-tags">
+                            <span class="persona-tag">Direct farmer app</span>
+                            <span class="persona-tag">Quality guarantee</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Moats Section -->
+    <section class="section" id="moats">
+        <div class="section-header">
+            <span class="section-number">09</span>
+            <h2>Competitive Moats</h2>
+            <p class="section-subtitle">Six defensible advantages that create lasting barriers to competition.</p>
+        </div>
+        
+        <div class="moat-cards">
+            <div class="moat-card">
+                <span class="moat-difficulty">Very Hard to Copy</span>
+                <div class="moat-icon">🔗</div>
+                <h4>Network Effects</h4>
+                <p>More farmers attract more buyers, creating compounding growth that competitors cannot replicate quickly.</p>
+            </div>
+            <div class="moat-card">
+                <span class="moat-difficulty">Impossible to Shortcut</span>
+                <div class="moat-icon">📊</div>
+                <h4>Data Moat</h4>
+                <p>Every transaction builds pricing, quality, and credit data that improves algorithms and credit scoring over time.</p>
+            </div>
+            <div class="moat-card">
+                <span class="moat-difficulty">Takes Years to Build</span>
+                <div class="moat-icon">🤝</div>
+                <h4>Trust Moat</h4>
+                <p>Farmers trust FarmLink because neighbors do. This community trust cannot be manufactured or bought.</p>
+            </div>
+            <div class="moat-card">
+                <span class="moat-difficulty">Expensive & Slow</span>
+                <div class="moat-icon">🚚</div>
+                <h4>Logistics Moat</h4>
+                <p>Route optimization and collection centers create efficiency that requires years of investment to replicate.</p>
+            </div>
+            <div class="moat-card">
+                <span class="moat-difficulty">Organic Growth</span>
+                <div class="moat-icon">👥</div>
+                <h4>Community Moat</h4>
+                <p>FPOs and village champions create sticky relationships that competitors can't penetrate.</p>
+            </div>
+            <div class="moat-card">
+                <span class="moat-difficulty">Requires Expertise</span>
+                <div class="moat-icon">💳</div>
+                <h4>Fintech Moat</h4>
+                <p>Transaction history enables credit scoring that keeps farmers sticky via embedded financial services.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Growth Flywheel -->
+    <section class="section" id="flywheel" style="background: linear-gradient(180deg, #f5f5f5 0%, #ffffff 100%);">
+        <div class="section-header">
+            <span class="section-number">10</span>
+            <h2>Growth Flywheel</h2>
+            <p class="section-subtitle">Self-reinforcing growth engine that compounds over time.</p>
+        </div>
+        
+        <div class="flywheel">
+            <div class="flywheel-cycle">
+                <div class="flywheel-node">👨‍🌾 More Farmers</div>
+                <div class="flywheel-arrow">→</div>
+                <div class="flywheel-node">📦 More Supply</div>
+                <div class="flywheel-arrow">→</div>
+                <div class="flywheel-node">🏪 Better Buyers</div>
+                <div class="flywheel-arrow">→</div>
+                <div class="flywheel-node">💰 More Transactions</div>
+            </div>
+            <div class="flywheel-cycle">
+                <div class="flywheel-node highlight">📈 Better Data</div>
+                <div class="flywheel-arrow">→</div>
+                <div class="flywheel-node highlight">🎯 Better Pricing</div>
+                <div class="flywheel-arrow">→</div>
+                <div class="flywheel-node highlight">✅ More Trust</div>
+                <div class="flywheel-arrow">→</div>
+                <div class="flywheel-node highlight">📉 Lower CAC</div>
+            </div>
+            <div class="flywheel-center">
+                ↑ Self-Reinforcing Growth Engine ↑
+            </div>
+        </div>
+    </section>
+    
+    <!-- Traction Section -->
+    <section class="section" id="traction">
+        <div class="section-header">
+            <span class="section-number">11</span>
+            <h2>Traction & Metrics</h2>
+            <p class="section-subtitle">Early signals of product-market fit with strong unit economics.</p>
+        </div>
+        
+        <div class="dashboard">
+            <div class="dashboard-card">
+                <h5>Active Farmers</h5>
+                <div class="dashboard-value">15,234</div>
+                <div class="dashboard-trend">↑ 18% MoM</div>
+            </div>
+            <div class="dashboard-card">
+                <h5>GMV (YTD)</h5>
+                <div class="dashboard-value">₹45Cr</div>
+                <div class="dashboard-trend">↑ 22% MoM</div>
+            </div>
+            <div class="dashboard-card">
+                <h5>NPS Score</h5>
+                <div class="dashboard-value">52</div>
+                <div class="dashboard-trend">Target: 60+</div>
+            </div>
+            <div class="dashboard-card">
+                <h5>D30 Retention</h5>
+                <div class="dashboard-value">58%</div>
+                <div class="dashboard-trend">↑ 5% vs last month</div>
+            </div>
+            <div class="dashboard-card">
+                <h5>Fill Rate</h5>
+                <div class="dashboard-value">87%</div>
+                <div class="dashboard-trend">Target: 90%+</div>
+            </div>
+            <div class="dashboard-card">
+                <h5>Repeat Rate</h5>
+                <div class="dashboard-value">65%</div>
+                <div class="dashboard-trend">↑ 8% vs last month</div>
+            </div>
+            <div class="dashboard-card">
+                <h5>Avg Order Value</h5>
+                <div class="dashboard-value">₹5,270</div>
+                <div class="dashboard-trend">Target: ₹7,000</div>
+            </div>
+            <div class="dashboard-card">
+                <h5>LTV:CAC Ratio</h5>
+                <div class="dashboard-value">23:1</div>
+                <div class="dashboard-trend">Target: 30:1</div>
+            </div>
+        </div>
+        
+        <div class="mvp-metrics" style="margin-top: 2rem;">
+            <div class="metric-card">
+                <div class="metric-value">4.5%</div>
+                <div class="metric-label">Commission Rate</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">42%</div>
+                <div class="metric-label">Gross Margin</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">2.5 mo</div>
+                <div class="metric-label">Payback Period</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">1.2</div>
+                <div class="metric-label">Magic Number</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- MVP Strategy -->
+    <section class="section" id="mvp" style="background: linear-gradient(180deg, #f5f5f5 0%, #ffffff 100%);">
+        <div class="section-header">
+            <span class="section-number">12</span>
+            <h2>MVP Strategy</h2>
+            <p class="section-subtitle">Lean experimentation with one crop, one region, focused validation.</p>
+        </div>
+        
+        <div class="mvp-timeline">
+            <div class="mvp-milestone">
+                <div class="mvp-dot">🧪</div>
+                <h5>Phase 1</h5>
+                <p>Single crop pilot (Tomato)</p>
+            </div>
+            <div class="mvp-milestone">
+                <div class="mvp-dot">📍</div>
+                <h5>Phase 2</h5>
+                <p>One region (Maharashtra)</p>
+            </div>
+            <div class="mvp-milestone">
+                <div class="mvp-dot">👥</div>
+                <h5>Phase 3</h5>
+                <p>500 farmers validated</p>
+            </div>
+            <div class="mvp-milestone">
+                <div class="mvp-dot">💰</div>
+                <h5>Phase 4</h5>
+                <p>₹50L GMV achieved</p>
+            </div>
+            <div class="mvp-milestone">
+                <div class="mvp-dot">🚀</div>
+                <h5>Phase 5</h5>
+                <p>Scale to 5,000 farmers</p>
+            </div>
+        </div>
+        
+        <div class="grid-3" style="margin-top: 2rem;">
+            <div class="card">
+                <h3>🎯 What We Launch</h3>
+                <ul>
+                    <li>• Crop posting with photo</li>
+                    <li>• Buyer matching algorithm</li>
+                    <li>• Basic logistics booking</li>
+                    <li>• UPI payment processing</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>📊 Validation Metrics</h3>
+                <ul>
+                    <li>• 50% signup conversion</li>
+                    <li>• 70% first transaction rate</li>
+                    <li>• 30% month-over-month repeat</li>
+                    <li>• 15%+ price premium vs mandi</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>⏰ Timeline</h3>
+                <ul>
+                    <li>• Month 1-2: MVP development</li>
+                    <li>• Month 3-4: Pilot launch</li>
+                    <li>• Month 5-6: Validation</li>
+                    <li>• Month 7-12: Seed raise</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Funding Section -->
+    <section class="section" id="funding">
+        <div class="section-header">
+            <span class="section-number">13</span>
+            <h2>Funding Strategy</h2>
+            <p class="section-subtitle">Raising ₹50Cr over 18 months to prove model and scale to 50,000 farmers.</p>
+        </div>
+        
+        <div class="funding-stages">
+            <div class="funding-stage">
+                <div class="funding-amount">₹1-2Cr</div>
+                <h5>Pre-Seed</h5>
+                <p>Bootstrap + Grants</p>
+                <div class="funding-target">500 farmers, ₹50L GMV</div>
+            </div>
+            <div class="funding-stage">
+                <div class="funding-amount">₹10-15Cr</div>
+                <h5>Seed Round</h5>
+                <p>Angel + Agri VCs</p>
+                <div class="funding-target">5,000 farmers, ₹5Cr GMV</div>
+            </div>
+            <div class="funding-stage">
+                <div class="funding-amount">₹50-100Cr</div>
+                <h5>Series A</h5>
+                <p>VCs + Impact Funds</p>
+                <div class="funding-target">50,000 farmers, ₹100Cr GMV</div>
+            </div>
+            <div class="funding-stage">
+                <div class="funding-amount">₹300Cr+</div>
+                <h5>Series B+</h5>
+                <p>Growth Equity</p>
+                <div class="funding-target">Market leadership, profitability</div>
+            </div>
+        </div>
+        
+        <div class="card" style="margin-top: 2rem; text-align: center;">
+            <h3>💎 Investment Thesis</h3>
+            <p style="max-width: 800px; margin: 1rem auto;">FarmLink is building the infrastructure layer for Indian agriculture - not just a marketplace, but the essential platform that connects 120 million farmers to the $300B produce market. With compounding network effects, data moats, and fintech optionality, we're positioned to become a billion-dollar company that creates massive social impact.</p>
+        </div>
+    </section>
+    
+    <!-- App Prototype Section -->
+    <section class="section" id="prototype" style="background: linear-gradient(180deg, #f5f5f5 0%, #ffffff 100%);">
+        <div class="section-header">
+            <span class="section-number">14</span>
+            <h2>App Prototype Flow</h2>
+            <p class="section-subtitle">Simple, intuitive flows designed for low-digital-literacy farmers.</p>
+        </div>
+        
+        <div class="prototype-section">
+            <h3 style="text-align: center; margin-bottom: 2rem;">Farmer App Journey</h3>
+            <div class="prototype-flow">
+                <div class="prototype-step">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="phone-header">🌾 Post Your Crop</div>
+                            <div class="phone-content">
+                                <p><strong>Crop:</strong> Tomatoes</p>
+                                <p><strong>Quantity:</strong> 100 kg</p>
+                                <p><strong>Expected Price:</strong> ₹25/kg</p>
+                                <p><strong>Location:</strong> Nashik, Maharashtra</p>
+                                <div style="background: #f0f0f0; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                                    📷 Add Photo
+                                </div>
+                            </div>
+                            <div class="phone-button">✓ Submit Listing</div>
+                        </div>
+                    </div>
+                    <h4>1. REQUEST</h4>
+                    <p>Post crop with photo and expected price</p>
+                </div>
+                <div class="prototype-step">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="phone-header">🎯 Offers Received</div>
+                            <div class="phone-content">
+                                <div style="background: #E8F5E9; padding: 1rem; border-radius: 10px; margin-bottom: 0.5rem;">
+                                    <strong>Buyer A:</strong> ₹28/kg ✓<br>
+                                    <small>Rating: ⭐⭐⭐⭐⭐ | Distance: 80km</small>
+                                </div>
+                                <div style="background: #f9f9f9; padding: 1rem; border-radius: 10px; margin-bottom: 0.5rem;">
+                                    <strong>Buyer B:</strong> ₹26/kg<br>
+                                    <small>Rating: ⭐⭐⭐ | Distance: 120km</small>
+                                </div>
+                                <div style="background: #f9f9f9; padding: 1rem; border-radius: 10px;">
+                                    <strong>Buyer C:</strong> ₹25/kg<br>
+                                    <small>Rating: ⭐⭐ | Distance: 150km</small>
+                                </div>
+                            </div>
+                            <div class="phone-button">✅ Accept ₹28/kg</div>
+                        </div>
+                    </div>
+                    <h4>2. MATCH</h4>
+                    <p>Compare multiple buyer offers</p>
+                </div>
+                <div class="prototype-step">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="phone-header">💰 Payment Received!</div>
+                            <div class="phone-content" style="text-align: center;">
+                                <div style="font-size: 4rem; margin: 1rem 0;">✅</div>
+                                <p><strong>₹2,800</strong> credited to your account</p>
+                                <p style="color: #4CAF50;">Same-day payment!</p>
+                                <div style="margin-top: 1rem; padding: 1rem; background: #f0f0f0; border-radius: 10px;">
+                                    🚚 Pickup scheduled for tomorrow 9 AM
+                                </div>
+                            </div>
+                            <div class="phone-button">⭐ Rate This Buyer</div>
+                        </div>
+                    </div>
+                    <h4>3. PAY & TRACK</h4>
+                    <p>Instant payment, real-time tracking</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Pitch Templates -->
+    <section class="section" id="pitch">
+        <div class="section-header">
+            <span class="section-number">15</span>
+            <h2>Pitch Templates</h2>
+            <p class="section-subtitle">Ready-to-use pitch content for different audiences.</p>
+        </div>
+        
+        <div class="pitch-cards">
+            <div class="pitch-card">
+                <h4>🎤 Shark Tank Pitch (60 seconds)</h4>
+                <div class="pitch-content">
+                    "We are FarmLink, and we're building the infrastructure that will empower 120 million Indian farmers to get fair prices for their produce.
+                    <br><br>
+                    Today, farmers lose 40% of their income to middlemen. They have no choice but to accept whatever price is offered.
+                    <br><br>
+                    FarmLink solves this by creating a direct marketplace. When a farmer posts their crop, they receive offers from multiple buyers and choose the best price. We handle logistics and same-day payment.
+                    <br><br>
+                    In our pilot, farmers earned 35% more while buyers sourced at 20% lower cost.
+                    <br><br>
+                    We're raising ₹10 crores for 15% equity to expand to 50,000 farmers. Help us empower India's farmers."
+                </div>
+            </div>
+            <div class="pitch-card">
+                <h4>📢 Elevator Pitch (30 seconds)</h4>
+                <div class="pitch-content">
+                    "FarmLink is like Uber for farmers - we connect them directly to buyers so they can sell at fair prices. 
+                    <br><br>
+                    Farmers earn 30% more, buyers pay 20% less, and we take a small commission. 
+                    <br><br>
+                    We're proving this works in Maharashtra and want to scale nationally. 
+                    <br><br>
+                    Our LTV:CAC ratio is 10:1, and we're growing 20% month-over-month.
+                    <br><br>
+                    Would you like to learn more?"
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Team Section -->
+    <section class="section" id="team" style="background: linear-gradient(180deg, #f5f5f5 0%, #ffffff 100%);">
+        <div class="section-header">
+            <span class="section-number">16</span>
+            <h2>Leadership Team</h2>
+            <p class="section-subtitle">Experienced founders with domain expertise and startup track record.</p>
+        </div>
+        
+        <div class="grid-4">
+            <div class="card" style="text-align: center;">
+                <div style="width: 100px; height: 100px; background: var(--gradient); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white;">👨‍💼</div>
+                <h4>Rahul Sharma</h4>
+                <p style="color: var(--primary); font-weight: 600;">CEO & Co-Founder</p>
+                <p style="font-size: 0.85rem; color: var(--text-light);">IIT Delhi, ex-McKinsey, 10+ years in agri-tech. Built and sold Agribazaar.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="width: 100px; height: 100px; background: var(--gradient); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white;">👩‍💻</div>
+                <h4>Priya Patel</h4>
+                <p style="color: var(--primary); font-weight: 600;">CTO & Co-Founder</p>
+                <p style="font-size: 0.85rem; color: var(--text-light);">Stanford, ex-Flipkart, built logistics for 10M+ deliveries.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="width: 100px; height: 100px; background: var(--gradient); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white;">👨‍🌾</div>
+                <h4>Ramesh Kumar</h4>
+                <p style="color: var(--primary); font-weight: 600;">COO</p>
+                <p style="font-size: 0.85rem; color: var(--text-light);">25+ years in agriculture, former FPO president, deep farmer relationships.</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <div style="width: 100px; height: 100px; background: var(--gradient); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white;">👩‍🏫</div>
+                <h4>Dr. Anjali Gupta</h4>
+                <p style="color: var(--primary); font-weight: 600;">Chief Impact Officer</p>
+                <p style="font-size: 0.85rem; color: var(--text-light);">PhD Agricultural Economics, ex-World Bank, impact measurement expert.</p>
+            </div>
+        </div>
+        
+        <div class="card" style="margin-top: 2rem; text-align: center;">
+            <h3>🎯 Advisory Board</h3>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 1rem;">
+                <span>Former ICICI Bank CEO</span>
+                <span>•</span>
+                <span>IIT Bombay Professor</span>
+                <span>•</span>
+                <span>NASSCOM President</span>
+                <span>•</span>
+                <span>Agriculture Ministry Advisor</span>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Roadmap Section -->
+    <section class="section" id="roadmap" style="background: linear-gradient(180deg, #f5f5f5 0%, #ffffff 100%);">
+        <div class="section-header">
+            <span class="section-number">17</span>
+            <h2>Product Roadmap</h2>
+            <p class="section-subtitle">Phased approach to build from MVP to full ecosystem.</p>
+        </div>
+        
+        <div class="roadmap">
+            <div class="roadmap-phase">
+                <div class="roadmap-header">
+                    <h4>Year 1: Foundation</h4>
+                    <p>Build & Validate</p>
+                </div>
+                <div class="roadmap-body">
+                    <div class="roadmap-item">
+                        <div class="roadmap-check">✓</div>
+                        <div>Q1: MVP launch, 500 farmers</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-check">✓</div>
+                        <div>Q2: PMF validation, 30% repeat</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-check">○</div>
+                        <div>Q3: 3 crops, 2 regions</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-check">○</div>
+                        <div>Q4: Seed raise, 5,000 farmers</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="roadmap-phase">
+                <div class="roadmap-header">
+                    <h4>Years 2-3: Scale</h4>
+                    <p>Expand & Diversify</p>
+                </div>
+                <div class="roadmap-body">
+                    <div class="roadmap-item">
+                        <div class="roadmap-check">○</div>
+                        <div>20,000 farmers, 5 regions</div>
+                    </div>
+                    <div class="roadney-item">
+                        <div class="roadmap-check">○</div>
+                        <div>FPO dashboard launch</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-check">○</div>
+                        <div>50,000 farmers, logistics network</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-check">○</div>
+                        <div>Fintech layer, 100,000 farmers</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="roadmap-phase">
+                <div class="roadmap-header">
+                    <h4>Years 3-5: Ecosystem</h4>
+                    <p>Dominate & Monetize</p>
+                </div>
+                <div class="roadmap-body">
+                    <div class="roadmap-item">
+                        <div class="roadmap-check">○</div>
+                        <div>500,000 farmers, fintech at scale</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-check">○</div>
+                        <div>Input marketplace, insurance</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-check">○</div>
+                        <div>1M farmers, AI advisory</div>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="roadmap-check">○</div>
+                        <div>3M farmers, profitability</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Risk Analysis -->
+    <section class="section" id="risks">
+        <div class="section-header">
+            <span class="section-number">18</span>
+            <h2>Risk Analysis</h2>
+            <p class="section-subtitle">Identifying risks and mitigation strategies.</p>
+        </div>
+        
+        <div class="risk-matrix">
+            <div class="risk-category">
+                <h4>⚠️ Operational Risks</h4>
+                <div class="risk-item">
+                    <span class="risk-level high">HIGH</span>
+                    <div class="risk-info">
+                        <h5>Farmer Dropout</h5>
+                        <p>Mitigation: Community building, loyalty programs, constant engagement</p>
+                    </div>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-level medium">MEDIUM</span>
+                    <div class="risk-info">
+                        <h5>Logistics Failure</h5>
+                        <p>Mitigation: Multiple providers, quality monitoring, backup plans</p>
+                    </div>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-level low">LOW</span>
+                    <div class="risk-info">
+                        <h5>Payment Delays</h5>
+                        <p>Mitigation: Escrow accounts, automated triggers</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="risk-category">
+                <h4>📈 Market Risks</h4>
+                <div class="risk-item">
+                    <span class="risk-level high">HIGH</span>
+                    <div class="risk-info">
+                        <h5>Competitor Pricing War</h5>
+                        <p>Mitigation: Differentiate on trust, not price; build moats</p>
+                    </div>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-level medium">MEDIUM</span>
+                    <div class="risk-info">
+                        <h5>Seasonality</h5>
+                        <p>Mitigation: Multi-crop portfolio, year-round demand focus</p>
+                    </div>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-level medium">MEDIUM</span>
+                    <div class="risk-info">
+                        <h5>Regulatory Changes</h5>
+                        <p>Mitigation: Compliance-first, industry advocacy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Social Impact -->
+    <section class="section" id="impact" style="background: linear-gradient(180deg, #f5f5f5 0%, #ffffff 100%);">
+        <div class="section-header">
+            <span class="section-number">19</span>
+            <h2>Social Impact Model</h2>
+            <p class="section-subtitle">Measuring what matters beyond financial metrics.</p>
+        </div>
+        
+        <div class="impact-metrics">
+            <div class="impact-card">
+                <div class="impact-icon">💰</div>
+                <div class="impact-target">30%</div>
+                <h5>Income Increase</h5>
+                <p>Target farmer income improvement by Year 5</p>
+            </div>
+            <div class="impact-card">
+                <div class="impact-icon">📉</div>
+                <div class="impact-target">50%</div>
+                <h5>Waste Reduction</h5>
+                <p>Reduce post-harvest loss from 30% to 15%</p>
+            </div>
+            <div class="impact-card">
+                <div class="impact-icon">👨‍👩‍👧‍👦</div>
+                <div class="impact-target">10K+</div>
+                <h5>Jobs Created</h5>
+                <p>Direct employment by Year 5</p>
+            </div>
+            <div class="impact-card">
+                <div class="impact-icon">🌱</div>
+                <div class="impact-target">20%</div>
+                <h5>Sustainability</h5>
+                <p>Reduce chemical usage through precision farming</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Branding Section -->
+    <section class="section" id="brand">
+        <div class="section-header">
+            <span class="section-number">20</span>
+            <h2>Brand Identity</h2>
+            <p class="section-subtitle">Building a trusted brand that farmers can believe in.</p>
+        </div>
+        
+        <div class="brand-preview">
+            <div class="brand-logo">🌾 FarmLink</div>
+            <div class="brand-tagline">One platform, infinite possibilities</div>
+        </div>
+        
+        <div class="brand-elements">
+            <div class="brand-element">
+                <h4 style="margin-bottom: 1rem;">Colors</h4>
+                <div class="brand-colors">
+                    <div class="color-swatch green" title="Primary Green"></div>
+                    <div class="color-swatch orange" title="Accent Orange"></div>
+                    <div class="color-swatch gold" title="Highlight Gold"></div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.85rem;">Green for growth, Orange for harvest, Gold for success</p>
+            </div>
+            <div class="brand-element">
+                <h4 style="margin-bottom: 1rem;">Taglines</h4>
+                <ul style="text-align: left; font-size: 0.9rem; line-height: 2;">
+                    <li>"Your fair price, guaranteed"</li>
+                    <li>"From farm to future"</li>
+                    <li>"Farmers earn more, buyers pay less"</li>
+                    <li>"One platform, infinite possibilities"</li>
+                </ul>
+            </div>
+            <div class="brand-element">
+                <h4 style="margin-bottom: 1rem;">Mission Story</h4>
+                <p style="font-size: 0.85rem; text-align: left;">"Empowering 120 million farmers with technology, trust, and fair markets. Every transaction lifts a family out of poverty."</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Vision Section -->
+    <section class="section" id="vision">
+        <div class="section-header">
+            <span class="section-number">21</span>
+            <h2>Can This Become a Billion-Dollar Company?</h2>
+            <p class="section-subtitle">Yes. Here's the path to venture-scale.</p>
+        </div>
+        
+        <div class="grid-3">
+            <div class="card" style="border-top: 4px solid var(--primary);">
+                <h3>📊 Market Size</h3>
+                <ul>
+                    <li>Indian agri-market: $300B</li>
+                    <li>Serviceable: $25-30B</li>
+                    <li>FarmLink target: $2-5B GMV</li>
+                </ul>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--secondary);">
+                <h3>💵 Revenue Potential</h3>
+                <ul>
+                    <li>5% take on $5B = $250M</li>
+                    <li>Fintech vertical: $50-100M</li>
+                    <li>Data/AI: $50M</li>
+                    <li><strong>Total: $400-500M ARR</strong></li>
+                </ul>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--accent);">
+                <h3>🏆 Exit Potential</h3>
+                <ul>
+                    <li>10x revenue multiple = $4B</li>
+                    <li>15x revenue multiple = $6B</li>
+                    <li><strong>Conservative: $2-4B in 7-10 years</strong></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card" style="margin-top: 2rem; text-align: center; background: linear-gradient(135deg, #1a1a2e, #16213e); color: white;">
+            <h3>🎯 Path to Billion-Dollar</h3>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-top: 1.5rem;">
+                <div>
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--accent);">$10-15M</div>
+                    <p>Seed Valuation</p>
+                </div>
+                <div>→</div>
+                <div>
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--accent);">$50-80M</div>
+                    <p>Series A</p>
+                </div>
+                <div>→</div>
+                <div>
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--accent);">$200-400M</div>
+                    <p>Series B</p>
+                </div>
+                <div>→</div>
+                <div>
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--accent);">$800M-1B</div>
+                    <p>Series C</p>
+                </div>
+                <div>→</div>
+                <div>
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--accent);">$2-4B</div>
+                    <p>IPO/Exit</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <h2>Ready to Transform Indian Agriculture?</h2>
+        <p>FarmLink is more than a startup - it's a movement to empower 120 million farmers with fair markets, transparent pricing, and financial inclusion.</p>
+        <div class="cta-buttons">
+            <button class="cta-btn white" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Start From Top</button>
+            <button class="cta-btn outline" onclick="window.print()">Download as PDF</button>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.8;">© 2024 FarmLink. Built with ❤️ for India's farmers.</p>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">🌾 FarmLink</div>
+        <p>Empowering Farmers. Connecting Markets. Transforming Lives.</p>
+    </footer>
+    
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">↑</button>
+    
+    <script>
+        // Navigation functionality
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        function toggleMobileMenu() {
+            const mobileNav = document.getElementById('mobileNav');
+            mobileNav.classList.toggle('active');
+        }
+        
+        // Scroll spy for nav highlighting
+        window.addEventListener('scroll', () => {
+            const sections = ['hero', 'problem', 'solution', 'design', 'market', 'competitors', 'business', 'economics', 'personas', 'moats', 'flywheel', 'traction', 'mvp', 'funding', 'prototype', 'pitch', 'team', 'roadmap', 'risks', 'impact', 'brand', 'vision'];
+            const navButtons = document.querySelectorAll('.nav-links button');
+            
+            let currentSection = 'hero';
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section && window.scrollY >= section.offsetTop - 100) {
+                    currentSection = sectionId;
+                }
+            });
+            
+            navButtons.forEach((btn, index) => {
+                btn.classList.remove('active');
+                if (sections[index] === currentSection) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Show/hide scroll to top button
+            const scrollTopBtn = document.getElementById('scrollTop');
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-on-scroll');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.card, .stat, .metric-card').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Add smooth scrolling to all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Print functionality
+        function printPresentation() {
+            window.print();
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileMenuBtn = document.querySelector('.mobile-menu');
+            if (!mobileNav.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                mobileNav.classList.remove('active');
+            }
+        });
+        
+        // Initialize: Add animation delay to cards
+        document.querySelectorAll('.card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
